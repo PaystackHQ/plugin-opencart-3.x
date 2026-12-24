@@ -29,7 +29,7 @@ Install to receive payments for your goods in naira from any Mastercard, Visa or
 3. Upload the zipped file to the root of your OpenCart installation then unzip using cPanel File Manager. The folders should merge. 
 4. In admin panel, proceed to ‘Extensions > Payment’ and install ‘Paystack’.
 5. Configure the module accordingly. 
- - To get your keys, visit [the Paystack Dashboard](https://dashboard.paystack.co/#/settings/developer). A restricted key is recommended (see below).
+ - To get your keys, visit [the Paystack Dashboard](https://dashboard.paystack.com/v2/developers/api-configuration). A restricted key is recommended (see below).
 6. Enable Paystack payment gateway on your OpenCart admin.
 7. Add and set NGN, GHS or USD as your default store currency.
 8. Proceed to [Paystack OpenCart Extension](http://www.opencart.com/index.php?route=extension/extension/info&extension_id=25767&filter_search=paystack) to rate our work.
@@ -59,7 +59,7 @@ Saved keys are never shown on the settings page, only their last four characters
 
 ## Webhooks
 
-Set your webhook URL on the Paystack Dashboard to the URL shown on the settings page. Then paste the **webhook signing secret** (`whsec_…`) from the Dashboard into the matching mode's field.
+On the Paystack Dashboard, open Developers > Webhooks and add the URL shown on the settings page. Then copy the **webhook signing secret** (`whsec_…`) from Developers > API configuration into the matching mode's field.
 
 - With a signing secret, webhooks are verified with the `Paystack-Signature` header, and the older `X-Paystack-Signature` header is refused.
 - With a secret key saved before this version and no signing secret, webhooks are verified with `X-Paystack-Signature`, as before.

@@ -13,7 +13,7 @@ $_['text_saved_rk']         = 'Saved restricted key …%s — leave blank to kee
 $_['text_saved_sk']         = 'Saved secret key …%s — leave blank to keep using it';
 $_['text_sk_still_works']   = 'Your saved secret key keeps working. Paste a restricted key to switch to it.';
 $_['text_saved_key']        = 'Saved key — leave blank to keep';
-$_['text_set_webhook']      = 'To receive webhooks, set your webhook URL on your <a href="https://dashboard.paystack.co/#/settings/developer">Paystack Dashboard</a> to the URL below, then paste the webhook signing secret (whsec_&hellip;) from the Dashboard into the matching field. A secret key saved before this version works without a signing secret; a restricted key needs one to receive webhooks. Customers returning to the shop complete their orders either way.';
+$_['text_set_webhook']      = 'To receive webhooks, set your webhook URL on your <a href="https://dashboard.paystack.com/v2/developers/webhooks">Paystack Dashboard</a> to the URL below, then paste the webhook signing secret (whsec_&hellip;) from Developers &gt; API configuration into the matching field. A secret key saved before this version works without a signing secret; a restricted key needs one to receive webhooks. Customers returning to the shop complete their orders either way.';
 $_['text_saved_whsec']      = 'Saved signing secret …%s — leave blank to keep';
 $_['text_saved_whsec_short'] = 'Saved signing secret — leave blank to keep';
 $_['text_webhook_warning']  = 'The key in use is a restricted key and no webhook signing secret is saved for this mode, so webhooks will be ignored until you add one. Orders are still completed when the customer returns to the shop.';
@@ -53,7 +53,7 @@ $_['help_total']            = 'The checkout total the order must reach before th
 $_['help_secret']           = 'Paste a restricted key (rk_) from the Paystack Dashboard. It needs only Account: read and Transactions: read. Keys with Transactions: write or any permission that moves money are refused. The saved key is never shown; leave the field blank to keep it.';
 $_['help_public']           = 'Read from Paystack when you save a restricted key. It shows which account and mode the shop takes payments for.';
 $_['help_public_sk']        = 'Saved with your secret key in an earlier version and not checked with Paystack. Paste a restricted key to read it from Paystack.';
-$_['help_webhook_secret']    = 'The whsec_ signing secret shown next to your webhook URL on the Paystack Dashboard. The saved secret is never shown; leave the field blank to keep it.';
+$_['help_webhook_secret']    = 'The whsec_ signing secret from the Paystack Dashboard, under Developers &gt; API configuration. The saved secret is never shown; leave the field blank to keep it.';
 
 // Error
 $_['error_permission']      = 'Warning: You do not have permission to modify the Paystack extension!';
