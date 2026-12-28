@@ -181,7 +181,7 @@
 										<option value="0">
 										{{ text_all_zones }}
 										</option>
-										{% for geo_zones in geo_zone %}
+										{% for geo_zone in geo_zones %}
 										{% if geo_zone.geo_zone_id == payment_paystack_geo_zone_id %}
 										<option value="{{ geo_zone.geo_zone_id }}" selected="selected">{{ geo_zone.name }}
 										</option>
