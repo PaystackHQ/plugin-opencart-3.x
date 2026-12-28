@@ -22,16 +22,16 @@ Install to receive payments for your goods in naira from any Mastercard, Visa or
 - Simply turn on Live Mode to accept live payments.
 
 ## Installation
-0. Visit [Paystack OpenCart Extension](http://www.opencart.com/index.php?route=extension/extension/info&extension_id=25767&filter_search=paystack) to download the latest release.
-1. Unzip the files. Select the right version for your OpenCart.
+0. Download the latest release from [GitHub](https://github.com/PaystackHQ/plugin-opencart-3.x/releases/latest).
+1. Unzip the files.
 2. Upload the files to your OpenCart installation folder with a FTP client 
                      `OR`
 3. Upload the zipped file to the root of your OpenCart installation then unzip using cPanel File Manager. The folders should merge. 
 4. In admin panel, proceed to ‘Extensions > Payment’ and install ‘Paystack’.
 5. Configure the module accordingly. 
- - To get your keys, visit [the Paystack Dashboard](https://dashboard.paystack.com/v2/developers/api-configuration). A restricted key is recommended (see below).
+ - To get your keys, visit [the Paystack Dashboard](https://dashboard.paystack.com/v2/developers/api-configuration). New setups need a restricted key (see below).
 6. Enable Paystack payment gateway on your OpenCart admin.
-7. Add and set NGN, GHS or USD as your default store currency.
+7. Add and set NGN, GHS, USD or ZAR as your default store currency.
 8. Proceed to [Paystack OpenCart Extension](http://www.opencart.com/index.php?route=extension/extension/info&extension_id=25767&filter_search=paystack) to rate our work.
 
 ## Using a restricted key
