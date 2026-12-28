@@ -55,7 +55,7 @@ Account: write can't be detected, so keep it off yourself. Permissions are check
 
 Saved keys are never shown on the settings page, only their last four characters. Leave a field blank to keep the saved key, or tick **Remove saved key** to delete it (not possible for the mode in use).
 
-**Updating from an earlier version:** your settings are kept. A secret key and public key saved before this version keep working, including when you save other settings, until you paste a restricted key; from then on the restricted key is used.
+**Updating from an earlier version:** your settings are kept. A secret key and public key saved before this version keep working, including when you save other settings, until you paste a restricted key; from then on the restricted key is used. After updating, check that **Order Status** on the settings page is the status you want for paid orders.
 
 ## Webhooks
 
@@ -69,7 +69,7 @@ Every `charge.success` webhook is re-checked with Paystack's API before an order
 
 ## Order status rules
 
-- An order is marked paid only when Paystack confirms a successful payment whose reference, amount and currency match the order.
+- An order is marked paid only when Paystack confirms a successful payment whose reference, amount and currency match the order, and only if the order is new or still in the store's default order status (System > Settings > Option).
 - A payment that doesn't match keeps the order's status and adds one history note for you to check (orders not yet confirmed appear under the **Missing Orders** filter in Sales → Orders).
 - Failed or abandoned payments, including closing the payment popup, leave the order unchanged.
 - An order that is already paid or completed is never changed again.

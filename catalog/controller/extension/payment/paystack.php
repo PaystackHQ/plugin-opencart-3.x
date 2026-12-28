@@ -52,7 +52,7 @@ class ControllerExtensionPaymentPaystack extends Controller
 
     private function active_setting($suffix)
     {
-        return $this->config->get('payment_paystack_' . ($this->config->get('payment_paystack_live') ? 'live' : 'test') . '_' . $suffix);
+        return trim((string) $this->config->get('payment_paystack_' . ($this->config->get('payment_paystack_live') ? 'live' : 'test') . '_' . $suffix));
     }
 
     public function index()
@@ -143,17 +143,21 @@ class ControllerExtensionPaymentPaystack extends Controller
             return 'ignore';
         }
 
-        $paid_status = $this->config->get('payment_paystack_order_status_id');
-        $paid_ids = $this->configured_status_ids(array('payment_paystack_order_status_id', 'config_processing_status', 'config_complete_status'));
-        $unpaid = \Paystack\Payment::unpaidStatusIds($this->config->get('payment_paystack_pending_status_id'), $paid_status);
+        $paid_status = \Paystack\Payment::paidStatusId($this->config->get('payment_paystack_order_status_id'), $this->config->get('payment_paystack_approved_status_id'));
+        $paid_ids = $this->configured_status_ids(array('config_processing_status', 'config_complete_status'));
+        if ($paid_status !== null) {
+            $paid_ids[] = $paid_status;
+        }
+        $unpaid = \Paystack\Payment::unpaidStatusIds($this->config->get('config_order_status_id'), $paid_status);
         $current = (int) $order_info['order_status_id'];
 
         $gate = \Paystack\Payment::statusGate($current, $unpaid, $paid_ids);
         if ($gate === 'ignore' || ($gate === 'already_paid' && $trusted)) {
             return $gate;
         }
-        if ($gate === 'proceed' && \Paystack\Payment::statusId($paid_status) === null) {
-            if ($this->config->get('payment_paystack_debug')) {
+        if ($gate === 'proceed' && $paid_status === null) {
+            // Untrusted callers could flood the log.
+            if ($trusted || $this->config->get('payment_paystack_debug')) {
                 $this->log->write('PAYSTACK :: ORDER ' . (int) $order_id . ' not updated: no paid order status is configured');
             }
             return 'unverified';
@@ -206,7 +210,7 @@ class ControllerExtensionPaymentPaystack extends Controller
                 ));
 
                 if ($decision === 'paid') {
-                    $this->model_checkout_order->addOrderHistory($order_id, (int) $paid_status);
+                    $this->model_checkout_order->addOrderHistory($order_id, $paid_status);
                 } elseif ($decision === 'mismatch') {
                     $this->record_mismatch($order_info, $current, $verify['body']);
                 }

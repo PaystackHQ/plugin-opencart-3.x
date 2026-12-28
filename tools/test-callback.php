@@ -70,6 +70,13 @@ same('amount string', decide(array(), array('amount' => '500000')), 'ignore');
 same('amount float', decide(array(), array('amount' => 500000.0)), 'ignore');
 same('amount missing', decide(array(), array('amount' => null)), 'ignore');
 
+same('paid status saved', P::paidStatusId('5', '2'), 5);
+same('paid status falls back to the 2.0.1 setting', P::paidStatusId(null, '2'), 2);
+same('paid status empty falls back', P::paidStatusId('', '2'), 2);
+same('paid status zero counts as not set', P::paidStatusId('0', '2'), 2);
+same('paid status zero with no older setting', P::paidStatusId('0', null), null);
+same('paid status with the spaces 2.0.1 saved', P::paidStatusId(null, ' 2 '), 2);
+same('paid status none saved', P::paidStatusId(null, null), null);
 same('unpaid ids default', P::unpaidStatusIds(1, 5), array(0, 1));
 same('unpaid ids strings', P::unpaidStatusIds('1', '5'), array(0, 1));
 same('unpaid ids pending is paid', P::unpaidStatusIds(5, 5), array(0));

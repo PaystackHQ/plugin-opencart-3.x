@@ -15,7 +15,8 @@ class Payment
         return (int) $m[1];
     }
 
-    // Statuses a verified payment may move an order out of: OpenCart's 0 and the pending status, never the paid one.
+    // Statuses a verified payment may move an order out of: OpenCart's 0 and the store's default status, never the paid
+    // one. Not the pending status saved by 2.1.0 and older: its form preselected Canceled, which would revive cancelled orders.
     public static function unpaidStatusIds($pendingId, $paidId)
     {
         $paid = self::statusId($paidId);
@@ -60,6 +61,18 @@ class Payment
             return null;
         }
         return (int) $value;
+    }
+
+    // 2.0.1 and older saved the paid status as approved_status_id; it only counts until the settings are saved again.
+    public static function paidStatusId($saved, $legacy)
+    {
+        foreach (array($saved, $legacy) as $value) {
+            $id = self::statusId($value);
+            if ($id !== null && $id > 0) {
+                return $id;
+            }
+        }
+        return null;
     }
 
     public static function paymentDecision(array $in)

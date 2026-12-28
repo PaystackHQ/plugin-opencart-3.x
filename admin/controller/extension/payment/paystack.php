@@ -91,19 +91,10 @@ class ControllerExtensionPaymentPaystack extends Controller
         if (isset($this->request->post['payment_paystack_order_status_id'])) {
             $data['payment_paystack_order_status_id'] = $this->request->post['payment_paystack_order_status_id'];
         } else {
-            $data['payment_paystack_order_status_id'] = $this->config->get('payment_paystack_order_status_id');
+            $data['payment_paystack_order_status_id'] = \Paystack\Payment::paidStatusId($this->config->get('payment_paystack_order_status_id'), $this->config->get('payment_paystack_approved_status_id'));
             // Unsaved, the select would fall to its first option (often Canceled) and paid orders would be saved as that.
             if ($data['payment_paystack_order_status_id'] === null) {
                 $data['payment_paystack_order_status_id'] = 2;
-            }
-        }
-
-        if (isset($this->request->post['payment_paystack_pending_status_id'])) {
-            $data['payment_paystack_pending_status_id'] = $this->request->post['payment_paystack_pending_status_id'];
-        } else {
-            $data['payment_paystack_pending_status_id'] = $this->config->get('payment_paystack_pending_status_id');
-            if ($data['payment_paystack_pending_status_id'] === null) {
-                $data['payment_paystack_pending_status_id'] = $this->config->get('config_order_status_id');
             }
         }
 
@@ -199,8 +190,8 @@ class ControllerExtensionPaymentPaystack extends Controller
             $flags = \Paystack\Restricted_Key::modeFlags($mode, $live_posted, $live_stored, $status_posted, $status_stored);
             $plans[$mode] = \Paystack\Restricted_Key::planMode(array(
                 'posted' => $this->posted_field($post, $mode, 'secret'),
-                'stored' => (string) $this->config->get('payment_paystack_' . $mode . '_secret'),
-                'stored_public' => (string) $this->config->get('payment_paystack_' . $mode . '_public'),
+                'stored' => trim((string) $this->config->get('payment_paystack_' . $mode . '_secret')),
+                'stored_public' => trim((string) $this->config->get('payment_paystack_' . $mode . '_public')),
                 'mode' => $mode,
                 'is_active' => $flags['is_active'],
                 'becoming_active' => $flags['becoming_active'],

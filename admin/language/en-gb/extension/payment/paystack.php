@@ -35,7 +35,6 @@ $_['entry_live']            = 'Live Mode';
 $_['entry_debug']           = 'Debug Mode';
 $_['entry_total']           = 'Total';
 $_['entry_order_status']    = 'Order Status';
-$_['entry_pending_status']    = 'Pending Status ';
 $_['entry_canceled_status']    = 'Canceled Status';
 $_['entry_failed_status']   = 'Failed Status';
 $_['entry_geo_zone']        = 'Geo Zone';
