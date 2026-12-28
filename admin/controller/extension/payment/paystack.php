@@ -98,25 +98,11 @@ class ControllerExtensionPaymentPaystack extends Controller
         if (isset($this->request->post['payment_paystack_order_status_id'])) {
             $data['payment_paystack_order_status_id'] = $this->request->post['payment_paystack_order_status_id'];
         } else {
-            $data['payment_paystack_order_status_id'] = $this->config->get('payment_paystack_order_status_id');
-        }
-
-        if (isset($this->request->post['payment_paystack_pending_status_id'])) {
-            $data['payment_paystack_pending_status_id'] = $this->request->post['payment_paystack_pending_status_id'];
-        } else {
-            $data['payment_paystack_pending_status_id'] = $this->config->get('payment_paystack_pending_status_id');
-        }
-
-        if (isset($this->request->post['payment_paystack_canceled_status_id'])) {
-            $data['payment_paystack_canceled_status_id'] = $this->request->post['payment_paystack_canceled_status_id'];
-        } else {
-            $data['payment_paystack_canceled_status_id'] = $this->config->get('payment_paystack_canceled_status_id');
-        }
-
-        if (isset($this->request->post['payment_paystack_failed_status_id'])) {
-            $data['payment_paystack_failed_status_id'] = $this->request->post['payment_paystack_failed_status_id'];
-        } else {
-            $data['payment_paystack_failed_status_id'] = $this->config->get('payment_paystack_failed_status_id');
+            $data['payment_paystack_order_status_id'] = \Paystack\Payment::paidStatusId($this->config->get('payment_paystack_order_status_id'), $this->config->get('payment_paystack_approved_status_id'));
+            // Unsaved, the select would fall to its first option (often Canceled) and paid orders would be saved as that.
+            if ($data['payment_paystack_order_status_id'] === null) {
+                $data['payment_paystack_order_status_id'] = 2;
+            }
         }
 
         $this->load->model('localisation/order_status');
