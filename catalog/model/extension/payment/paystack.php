@@ -31,6 +31,11 @@ class ModelExtensionPaymentPaystack extends Model
             $status = true;
         }
 
+        // Without the new system/ file the buyer would be charged but the callback couldn't update the order.
+        if (!class_exists('\Paystack\Payment')) {
+            $status = false;
+        }
+
         $method_data = array();
 
         if ($status) {

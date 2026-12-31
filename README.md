@@ -22,8 +22,8 @@ Install to receive payments for your goods in naira from any Mastercard, Visa or
 - Simply turn on Live Mode to accept live payments.
 
 ## Installation
-0. Visit [Paystack OpenCart Extension](http://www.opencart.com/index.php?route=extension/extension/info&extension_id=25767&filter_search=paystack) to download the latest release.
-1. Unzip the files. Select the right version for your OpenCart.
+0. Download the latest release from [GitHub](https://github.com/PaystackHQ/plugin-opencart-3.x/releases/latest).
+1. Unzip the files.
 2. Upload the files to your OpenCart installation folder with a FTP client 
                      `OR`
 3. Upload the zipped file to the root of your OpenCart installation then unzip using cPanel File Manager. The folders should merge. 
@@ -33,6 +33,19 @@ Install to receive payments for your goods in naira from any Mastercard, Visa or
 6. Enable Paystack payment gateway on your OpenCart admin.
 7. Add and set NGN, GHS or USD as your default store currency.
 8. Proceed to [Paystack OpenCart Extension](http://www.opencart.com/index.php?route=extension/extension/info&extension_id=25767&filter_search=paystack) to rate our work.
+
+## Updating
+Copy the new `admin`, `catalog` and `system` folders over the existing ones. `system` is new in 2.1.1, and Paystack isn't offered at checkout without it. Then go to Extensions > Modifications and click **Refresh**, so the store doesn't keep using an older copy of the plugin.
+
+Your keys and other settings are kept. Check that **Order Status** on the settings page is the status you want for paid orders, and place a test order.
+
+## Order status rules
+- An order is marked paid only when Paystack confirms a successful payment whose reference, amount and currency match the order, and only if the order is new or still in the store's default order status (System > Settings > Option).
+- A payment that doesn't match keeps the order's status and adds one history note for you to check. Orders not yet confirmed appear under the **Missing Orders** filter in Sales > Orders.
+- Failed or abandoned payments, including closing the payment popup, leave the order unchanged.
+
+## Tests
+Run the standalone checks with `php tools/run-tests.php`.
 
 ## Running the paystack OpenCart plugin on docker
 Contained within this repo, is a dockerfile and a docker-compose file to quickly spin up an opencart and mysql container with the paystack opencart plugin installed.
